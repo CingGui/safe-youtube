@@ -12,10 +12,10 @@ export function StickyTopNav({
   showBack = true,
 }: StickyTopNavProps) {
   return (
-    <nav aria-label="Quick navigation" className="sticky-nav">
+    <nav aria-label="快捷导航" className="sticky-nav">
       {showBack ? (
         <Link
-          aria-label="Go back"
+          aria-label="返回"
           className="sticky-nav__button sticky-nav__button--back"
           href={backHref}
         >
@@ -37,12 +37,12 @@ export function StickyTopNav({
               strokeWidth="2.2"
             />
           </svg>
-          <span>BACK</span>
+          <span>返回</span>
         </Link>
       ) : null}
 
       <Link
-        aria-label="Go home"
+        aria-label="回首页"
         className="sticky-nav__button sticky-nav__button--home"
         href="/"
       >
@@ -72,7 +72,7 @@ export function StickyTopNav({
             strokeWidth="2.2"
           />
         </svg>
-        <span>HOME</span>
+        <span>首页</span>
       </Link>
     </nav>
   );

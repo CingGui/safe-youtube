@@ -13,12 +13,12 @@ import generatedConfig from "./site-config.generated.json";
 const CONFIG_PATH = path.join(process.cwd(), "safe-youtube.config.jsonc");
 
 const DEFAULT_CONFIG: SiteConfig = {
-  siteTitle: "Youtube - Safe",
+  siteTitle: "安全 YouTube",
   siteDescription:
-    "A parent-friendly YouTube wrapper with common-sense controls for kids.",
+    "一款适合家长的 YouTube 播放器，带有人性化的儿童管控功能。",
   topNote: "",
   welcomeMessage:
-    "Set safer search rules, approve good channels, and make video hopping less rewarding.",
+    "设置更安全的搜索规则，批准优质频道，让频繁换视频变得不那么有吸引力。",
   simpleSettings: {
     allowSearching: true,
     allowOnlyApprovedChannels: false,
@@ -27,19 +27,19 @@ const DEFAULT_CONFIG: SiteConfig = {
   },
   categories: [
     {
-      label: "🐘 Animals",
+      label: "🐘 动物",
       searchFor: "animal facts for kids",
     },
     {
-      label: "🚀 Space",
+      label: "🚀 太空",
       searchFor: "space documentary for kids",
     },
     {
-      label: "🎨 Drawing",
+      label: "🎨 画画",
       searchFor: "drawing tutorial for beginners",
     },
     {
-      label: "🧱 Lego",
+      label: "🧱 乐高",
       searchFor: "lego building ideas",
     },
   ],
@@ -71,10 +71,10 @@ const DEFAULT_CONFIG: SiteConfig = {
     maxSwitchesInWindow: 4,
     windowSeconds: 180,
     cooldownSeconds: 15,
-    title: "Pause before the next video",
+    title: "播放下一个视频前先暂停一下",
     message:
-      "Fast switching can make YouTube harder to stop. Take a short pause before opening another video.",
-    buttonText: "Continue to the video",
+      "频繁切换会让 YouTube 更难停下来，打开下一个视频前先短暂休息一下。",
+    buttonText: "继续播放视频",
   },
   theme: {
     accentColor: "#ff0033",

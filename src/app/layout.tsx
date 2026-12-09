@@ -46,7 +46,7 @@ export default async function RootLayout({
   } as CSSProperties;
 
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <body style={themeStyle}>
         <Script id="old-safari-polyfills" strategy="beforeInteractive">
           {`(function () {

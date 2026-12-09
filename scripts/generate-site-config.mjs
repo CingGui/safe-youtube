@@ -16,7 +16,7 @@ const raw = await readFile(sourcePath, "utf8");
 const parsed = JSON5.parse(raw);
 const output = {
   _generatedFrom:
-    "safe-youtube.config.jsonc — generated file, do not edit by hand. Run `npm run generate:config` after editing safe-youtube.config.jsonc.",
+    "safe-youtube.config.jsonc —— 生成文件，请勿手动编辑。修改 safe-youtube.config.jsonc 后请运行 `npm run generate:config`。",
   ...parsed,
 };
 

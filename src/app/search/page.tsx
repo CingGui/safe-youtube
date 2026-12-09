@@ -44,7 +44,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         visibleCount: 0,
         wasQueryBlocked: true,
         queryBlockReason:
-          "Typing search is turned off. Use a topic button or a trusted channel instead.",
+          "已关闭输入搜索，请使用主题按钮或信任频道。",
       };
     } else {
       const queryGate = isQueryAllowed(query, config);
@@ -67,7 +67,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           };
         } catch {
           errorMessage =
-            "YouTube search could not be loaded right now. Try again in a moment.";
+            "YouTube 搜索暂时无法加载，请稍后再试。";
         }
       }
     }
@@ -87,11 +87,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       {!query ? (
         <section className="empty-card">
-          <h2>Start with a topic</h2>
+          <h2>先选一个主题</h2>
           <p>
             {allowSearching
-              ? "Use the search box above, or try one of these suggestions."
-              : "Pick a topic button or trusted channel that a parent already set up."}
+              ? "使用上方的搜索框，或试试下面的推荐。"
+              : "请选择家长已设置好的主题按钮或信任频道。"}
           </p>
           <CategoryGrid categories={config.categories} />
         </section>
@@ -99,14 +99,14 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       {summary.wasQueryBlocked ? (
         <section className="empty-card">
-          <h2>That search is blocked</h2>
+          <h2>这次搜索已被屏蔽</h2>
           <p>{summary.queryBlockReason}</p>
         </section>
       ) : null}
 
       {errorMessage ? (
         <section className="empty-card">
-          <h2>Search temporarily unavailable</h2>
+          <h2>搜索暂时不可用</h2>
           <p>{errorMessage}</p>
         </section>
       ) : null}
@@ -115,11 +115,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
         <section className="section">
           <div className="section__heading section__heading--inline">
             <div>
-              <h2>Results for {query}</h2>
+              <h2>“{query}”的搜索结果</h2>
               <p>
-                {summary.visibleCount} shown
+                {summary.visibleCount} 个已显示
                 {summary.hiddenCount > 0
-                  ? `, ${summary.hiddenCount} hidden by your rules`
+                  ? `，另有 ${summary.hiddenCount} 个被你的规则隐藏`
                   : ""}
               </p>
             </div>
@@ -138,10 +138,10 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             </div>
           ) : (
             <div className="empty-card">
-              <h3>No videos passed your rules</h3>
+              <h3>没有视频通过你的规则</h3>
               <p>
-                Try a different search, approve more channels, or change your
-                filter mode in <code>safe-youtube.config.jsonc</code>.
+                请换个关键词试试、批准更多频道，或在{" "}
+                <code>safe-youtube.config.jsonc</code> 里调整过滤模式。
               </p>
             </div>
           )}

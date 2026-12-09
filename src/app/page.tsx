@@ -3,17 +3,18 @@ import Link from "next/link";
 import { SearchForm } from "@/components/SearchForm";
 import { VideoCard } from "@/components/VideoCard";
 import { getSiteConfig } from "@/lib/config";
-import { getFeaturedChannels, getFeaturedVideos } from "@/lib/youtube";
+import { getChannelReferences, getFeaturedVideos } from "@/lib/youtube";
 
 export default async function HomePage() {
   const config = await getSiteConfig();
-  const [featuredVideos, featuredChannels] = await Promise.all([
-    getFeaturedVideos(config.featuredVideos),
-    getFeaturedChannels(config.featuredChannels),
-  ]);
+  const featuredVideos = await getFeaturedVideos(config.featuredVideos);
+  // 首页不再实时抓取 YouTube 频道信息：76 个频道并行拉取会耗尽
+  // Workers 免费版 CPU，导致首页间歇性 500。只用配置文件里的
+  // handle/名称在本地渲染，头像用首字母兜底；点进频道后再搜视频。
+  const featuredChannels = getChannelReferences(config.featuredChannels);
   const allowSearching = config.simpleSettings.allowSearching;
   const modeLabel =
-    config.mode === "allowlist" ? "Allowlist mode" : "Blocklist mode";
+    config.mode === "allowlist" ? "白名单模式" : "黑名单模式";
 
   return (
     <main className="shell">
@@ -32,7 +33,7 @@ export default async function HomePage() {
 
       <section className="section section--split">
         <div className="section__heading">
-          <h2>Trusted Channels</h2>
+          <h2>信任频道</h2>
         </div>
 
         {featuredChannels.length > 0 ? (
@@ -63,9 +64,9 @@ export default async function HomePage() {
                   )}
 
                   <div className="channel-card__copy">
-                    <span className="channel-card__badge">Channel</span>
+                    <span className="channel-card__badge">频道</span>
                     <strong>{channel.label}</strong>
-                    <span>Search videos from this channel</span>
+                    <span>搜索这个频道的视频</span>
                   </div>
                 </div>
               </Link>
@@ -73,10 +74,10 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="empty-card">
-            <h3>No featured channels yet</h3>
+            <h3>还没有推荐频道</h3>
             <p>
-              Edit <code>safe-youtube.config.jsonc</code> and add values to{" "}
-              <code>featuredChannels</code>.
+              请编辑 <code>safe-youtube.config.jsonc</code>，在{" "}
+              <code>featuredChannels</code> 里添加频道。
             </p>
           </div>
         )}
@@ -84,7 +85,7 @@ export default async function HomePage() {
 
       <section className="section">
         <div className="section__heading">
-          <h2>Featured Videos</h2>
+          <h2>推荐视频</h2>
         </div>
 
         {featuredVideos.length > 0 ? (
@@ -95,10 +96,9 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="empty-card">
-            <h3>No featured videos yet</h3>
+            <h3>还没有推荐视频</h3>
             <p>
-              Add full video links to <code>featuredVideos</code> if you want a
-              curated home screen.
+              在 <code>featuredVideos</code> 里添加完整视频链接，即可定制首页。
             </p>
           </div>
         )}
@@ -113,7 +113,7 @@ export default async function HomePage() {
           textAlign: "center",
         }}
       >
-        Mode: {modeLabel}
+        模式：{modeLabel}
       </footer>
     </main>
   );

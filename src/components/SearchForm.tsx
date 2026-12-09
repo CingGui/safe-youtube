@@ -12,7 +12,7 @@ export function SearchForm({
   return (
     <form action={action} className="search-form">
       <label className="sr-only" htmlFor="search-query">
-        Search YouTube
+        搜索 YouTube
       </label>
       <input
         id="search-query"
@@ -21,12 +21,12 @@ export function SearchForm({
         defaultValue={defaultValue}
         disabled={disabled}
         placeholder={
-          disabled ? "Typing search is turned off by parent" : "Search YouTube"
+          disabled ? "家长已关闭输入搜索" : "搜索 YouTube"
         }
         autoComplete="off"
       />
       <button disabled={disabled} type="submit">
-        Search
+        搜索
       </button>
     </form>
   );

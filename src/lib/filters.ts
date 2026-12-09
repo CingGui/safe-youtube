@@ -100,7 +100,7 @@ export function isQueryAllowed(
     if (includesTerm(normalizedQuery, blockedWord)) {
       return {
         allowed: false,
-        reason: `The search "${normalizedQuery}" contains a blocked word.`,
+        reason: `搜索“${normalizedQuery}”包含被屏蔽的词语。`,
       };
     }
   }
@@ -113,7 +113,7 @@ export function isQueryAllowed(
     return {
       allowed: false,
       reason:
-        "This search is not in your approved search list. Add it to allowedSearchTerms or switch to blocklist mode.",
+        "这次搜索不在你批准的搜索列表里，请把它加到 allowedSearchTerms，或切换到黑名单模式。",
     };
   }
 

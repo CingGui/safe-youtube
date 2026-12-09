@@ -6,7 +6,7 @@ interface HomeButtonProps {
 
 export function HomeButton({ href = "/" }: HomeButtonProps) {
   return (
-    <Link aria-label="Go home" className="home-button" href={href}>
+    <Link aria-label="回首页" className="home-button" href={href}>
       <svg
         aria-hidden="true"
         className="home-button__icon"
@@ -37,7 +37,7 @@ export function HomeButton({ href = "/" }: HomeButtonProps) {
           strokeWidth="2"
         />
       </svg>
-      <span>HOME</span>
+      <span>首页</span>
     </Link>
   );
 }

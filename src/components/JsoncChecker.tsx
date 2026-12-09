@@ -19,40 +19,40 @@ function getErrorHints(message: string): string[] {
     (normalizedMessage.includes("}") || normalizedMessage.includes("]"))
   ) {
     return [
-      "Look at the line above the error. A value may be missing after a colon.",
-      "Check for an extra comma or an unfinished list item.",
+      "请看报错行的上一行，冒号后面可能少了一个值。",
+      "检查是否有多余的逗号或没写完的列表项。",
     ];
   }
 
   if (normalizedMessage.includes("invalid character ','")) {
     return [
-      "There may be two commas in a row, or a comma where a value should be.",
-      "Check the item just before the line and the item on the line itself.",
+      "可能有两个连续的逗号，或者本该写值的地方写了逗号。",
+      "请检查这一行之前和这一行本身的条目。",
     ];
   }
 
   if (normalizedMessage.includes("invalid end of input")) {
     return [
-      "A closing brace `}` or closing bracket `]` may be missing near the end.",
+      "结尾附近可能少了一个右大括号 `}` 或右方括号 `]`。",
     ];
   }
 
   if (normalizedMessage.includes("invalid identifier character")) {
     return [
-      "A key name may have stray punctuation or a missing quote.",
-      "Check the characters around the reported line and column.",
+      "键名可能有多余的标点或少了引号。",
+      "请检查报错行列附近的字符。",
     ];
   }
 
   return [
-    "Check the reported line first.",
-    "Look for missing commas, missing quotes, or unfinished braces nearby.",
+    "请先检查报错的那一行。",
+    "检查附近是否有缺失的逗号、引号或没写完的大括号。",
   ];
 }
 
 function parseErrorDetails(input: string, error: unknown): ParsedJsoncError {
   const fallbackMessage =
-    error instanceof Error ? error.message : "Unknown JSONC parsing error.";
+    error instanceof Error ? error.message : "未知的 JSONC 解析错误。";
   const message = fallbackMessage.replace(/^JSON5:\s*/, "");
   const match = message.match(/at (\d+):(\d+)$/);
   const line = match ? Number.parseInt(match[1], 10) : undefined;
@@ -121,7 +121,7 @@ function readSimpleFlag(value: unknown): boolean | undefined {
 function getConfigWarnings(parsed: unknown): string[] {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
     return [
-      "The top level should be one object wrapped in `{` and `}`.",
+      "最外层应该是一个用 `{` 和 `}` 包起来的对象。",
     ];
   }
 
@@ -146,7 +146,7 @@ function getConfigWarnings(parsed: unknown): string[] {
       typeof config.simpleSettings !== "object" ||
       Array.isArray(config.simpleSettings))
   ) {
-    warnings.push("`simpleSettings` should be one object wrapped in `{` and `}`.");
+    warnings.push("`simpleSettings` 应该是一个用 `{` 和 `}` 包起来的对象。");
   }
 
   if (
@@ -171,7 +171,7 @@ function getConfigWarnings(parsed: unknown): string[] {
 
       if (value !== undefined && !isSimpleFlag(value)) {
         warnings.push(
-          `\`simpleSettings.${key}\` should be \`1\` or \`0\` (or \`true\` / \`false\`).`,
+          `\`simpleSettings.${key}\` 应该是 \`1\` 或 \`0\`（也可以是 \`true\` / \`false\`）。`,
         );
       }
     }
@@ -181,7 +181,7 @@ function getConfigWarnings(parsed: unknown): string[] {
       (!Array.isArray(config.allowedChannels) || config.allowedChannels.length === 0)
     ) {
       warnings.push(
-        "Approved channels only is turned on, but `allowedChannels` is empty.",
+        "已开启“仅限批准的频道”，但 `allowedChannels` 是空的。",
       );
     }
 
@@ -190,18 +190,18 @@ function getConfigWarnings(parsed: unknown): string[] {
       (!Array.isArray(config.allowedVideos) || config.allowedVideos.length === 0)
     ) {
       warnings.push(
-        "Approved videos only is turned on, but `allowedVideos` is empty.",
+        "已开启“仅限批准的视频”，但 `allowedVideos` 是空的。",
       );
     }
   }
 
   if (config.mode && config.mode !== "blocklist" && config.mode !== "allowlist") {
-    warnings.push('`mode` should usually be `"blocklist"` or `"allowlist"`.');
+    warnings.push('`mode` 通常应该是 `"blocklist"` 或 `"allowlist"`。');
   }
 
   if (config.categories && !Array.isArray(config.categories)) {
     warnings.push(
-      "`categories` should be a list of `{ label, searchFor }` items.",
+      "`categories` 应该是由 `{ label, searchFor }` 组成的列表。",
     );
   }
 
@@ -226,7 +226,7 @@ function getConfigWarnings(parsed: unknown): string[] {
 
     if (hasBrokenCategory) {
       warnings.push(
-        "Each `categories` item should look like `{ \"label\": \"Animals\", \"searchFor\": \"animal facts for kids\" }`.",
+        "每个 `categories` 条目应该像 `{ \"label\": \"动物\", \"searchFor\": \"animal facts for kids\" }` 这样。",
       );
     }
   }
@@ -242,7 +242,7 @@ function getConfigWarnings(parsed: unknown): string[] {
     const value = config[listKey];
 
     if (value !== undefined && !Array.isArray(value)) {
-      warnings.push(`\`${listKey}\` should be a list in square brackets.`);
+      warnings.push(`\`${listKey}\` 应该是一个用方括号括起来的列表。`);
     }
   }
 
@@ -252,7 +252,7 @@ function getConfigWarnings(parsed: unknown): string[] {
       typeof config.watchExperience !== "object" ||
       Array.isArray(config.watchExperience))
   ) {
-    warnings.push("`watchExperience` should be one object wrapped in `{` and `}`.");
+    warnings.push("`watchExperience` 应该是一个用 `{` 和 `}` 包起来的对象。");
   }
 
   if (
@@ -261,16 +261,16 @@ function getConfigWarnings(parsed: unknown): string[] {
       typeof config.videoSwitchingControl !== "object" ||
       Array.isArray(config.videoSwitchingControl))
   ) {
-    warnings.push("`videoSwitchingControl` should be one object wrapped in `{` and `}`.");
+    warnings.push("`videoSwitchingControl` 应该是一个用 `{` 和 `}` 包起来的对象。");
   }
 
   return warnings;
 }
 
 const EXAMPLE_TEXT = `{
-  // Paste your Safe YouTube config here.
-  "siteTitle": "Maya's Safe YouTube",
-  "topNote": "Built for Maya and Leo",
+  // 在这里粘贴你的安全 YouTube 配置。
+  "siteTitle": "Maya 的安全 YouTube",
+  "topNote": "为 Maya 和 Leo 准备",
   "simpleSettings": {
     "allowSearching": 1,
     "allowOnlyApprovedChannels": 0,
@@ -278,8 +278,8 @@ const EXAMPLE_TEXT = `{
     "slowDownFastSwitching": 1
   },
   "categories": [
-    { "label": "🐘 Animals", "searchFor": "animals for kids" },
-    { "label": "🎨 Drawing", "searchFor": "drawing for kids" }
+    { "label": "🐘 动物", "searchFor": "animals for kids" },
+    { "label": "🎨 画画", "searchFor": "drawing for kids" }
   ],
   "watchSuggestions": [
     "https://www.youtube.com/watch?v=VIDEO_ID_1"
@@ -300,11 +300,11 @@ export function JsoncChecker() {
   const [warnings, setWarnings] = useState<string[]>([]);
   const [cleanedOutput, setCleanedOutput] = useState("");
   const [isValid, setIsValid] = useState(false);
-  const [copyStatus, setCopyStatus] = useState("Copy Clean Version");
+  const [copyStatus, setCopyStatus] = useState("复制干净版本");
   const lineCount = input.split("\n").length;
 
   function runCheck() {
-    setCopyStatus("Copy Clean Version");
+    setCopyStatus("复制干净版本");
 
     try {
       const parsed = JSON5.parse(input);
@@ -329,9 +329,9 @@ export function JsoncChecker() {
 
     try {
       await navigator.clipboard.writeText(cleanedOutput);
-      setCopyStatus("Copied");
+      setCopyStatus("已复制");
     } catch {
-      setCopyStatus("Copy Failed");
+      setCopyStatus("复制失败");
     }
   }
 
@@ -341,7 +341,7 @@ export function JsoncChecker() {
     setWarnings([]);
     setCleanedOutput("");
     setIsValid(false);
-    setCopyStatus("Copy Clean Version");
+    setCopyStatus("复制干净版本");
   }
 
   function clearAll() {
@@ -350,7 +350,7 @@ export function JsoncChecker() {
     setWarnings([]);
     setCleanedOutput("");
     setIsValid(false);
-    setCopyStatus("Copy Clean Version");
+    setCopyStatus("复制干净版本");
   }
 
   return (
@@ -358,29 +358,29 @@ export function JsoncChecker() {
       <div className="checker-panel card">
         <div className="checker-panel__header">
           <div>
-            <h2>Paste Config</h2>
+            <h2>粘贴配置</h2>
             <p>
-              Paste the full contents of <code>safe-youtube.config.jsonc</code>.
+              粘贴 <code>safe-youtube.config.jsonc</code> 的全部内容。
             </p>
           </div>
 
           <div className="checker-controls">
             <button className="pill" onClick={runCheck} type="button">
-              Check Config
+              检查配置
             </button>
             <button
               className="checker-secondary-button"
               onClick={loadExample}
               type="button"
             >
-              Use Example
+              使用示例
             </button>
             <button
               className="checker-secondary-button"
               onClick={clearAll}
               type="button"
             >
-              Clear
+              清空
             </button>
           </div>
         </div>
@@ -393,44 +393,43 @@ export function JsoncChecker() {
             spellCheck={false}
             value={input}
           />
-          <span className="checker-line-count">{lineCount} lines</span>
+          <span className="checker-line-count">{lineCount} 行</span>
         </div>
       </div>
 
       <div className="checker-panel card">
         <div className="checker-panel__header">
           <div>
-            <h2>Result</h2>
+            <h2>检查结果</h2>
             <p>
-              This checks JSONC syntax and a few common Safe YouTube fields.
+              这里会检查 JSONC 语法和几个常见的安全 YouTube 字段。
             </p>
           </div>
         </div>
 
         {!input.trim() ? (
           <div className="checker-status checker-status--neutral">
-            <strong>Paste your config to begin.</strong>
+            <strong>粘贴配置后开始检查。</strong>
             <p>
-              If the syntax is valid, you will get a cleaned copy you can paste
-              back into GitHub.
+              如果语法有效，你会得到一份干净版本，可以粘贴回 GitHub。
             </p>
           </div>
         ) : null}
 
         {isValid ? (
           <div className="checker-status checker-status--success">
-            <strong>Looks valid.</strong>
-            <p>Your JSONC syntax parsed successfully.</p>
+            <strong>语法正确。</strong>
+            <p>你的 JSONC 语法解析成功。</p>
           </div>
         ) : null}
 
         {error ? (
           <div className="checker-status checker-status--error">
-            <strong>There is a syntax problem.</strong>
+            <strong>存在语法问题。</strong>
             <p>{error.message}</p>
             {error.line && error.column ? (
               <p>
-                Line {error.line}, column {error.column}
+                第 {error.line} 行，第 {error.column} 列
               </p>
             ) : null}
             {error.lineText ? (
@@ -446,7 +445,7 @@ export function JsoncChecker() {
 
         {warnings.length > 0 ? (
           <div className="checker-status checker-status--warning">
-            <strong>Syntax is valid, but a few things look off.</strong>
+            <strong>语法有效，但有几处看起来不太对。</strong>
             <ul className="checker-list">
               {warnings.map((warning) => (
                 <li key={warning}>{warning}</li>
@@ -459,10 +458,9 @@ export function JsoncChecker() {
           <div className="checker-clean-output">
             <div className="checker-panel__header">
               <div>
-                <h2>Clean Version</h2>
+                <h2>干净版本</h2>
                 <p>
-                  Comments are removed here, but this is still valid for the
-                  app.
+                  这里已去掉注释，但对应用来说仍然有效。
                 </p>
               </div>
               <button

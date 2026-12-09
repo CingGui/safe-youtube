@@ -50,8 +50,8 @@ export default async function WatchPage({
         <StickyTopNav backHref={backHref} showBack={cameFromCategory} />
 
         <section className="empty-card">
-          <h1>Video not found</h1>
-          <p>The video link is not valid.</p>
+          <h1>找不到视频</h1>
+          <p>这个视频链接无效。</p>
         </section>
       </main>
     );
@@ -78,10 +78,10 @@ export default async function WatchPage({
         <StickyTopNav backHref={backHref} showBack={cameFromCategory} />
 
         <section className="empty-card">
-          <h1>This video is blocked</h1>
+          <h1>这个视频已被屏蔽</h1>
           <p>
-            The current rules in <code>safe-youtube.config.jsonc</code> do not
-            allow this video.
+            当前 <code>safe-youtube.config.jsonc</code>{" "}
+            里的规则不允许播放这个视频。
           </p>
         </section>
       </main>
@@ -97,7 +97,7 @@ export default async function WatchPage({
         control={config.videoSwitchingControl}
         key={videoId}
         suggestions={suggestedVideos}
-        title={preview?.title ?? "YouTube video"}
+        title={preview?.title ?? "YouTube 视频"}
         videoId={videoId}
         watchExperience={config.watchExperience}
       />

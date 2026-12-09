@@ -255,7 +255,7 @@ function ensureIframeAllowsAutoplay(host: HTMLDivElement | null) {
 
 function loadYouTubeIframeApi(): Promise<YouTubeIframeNamespace> {
   if (typeof window === "undefined") {
-    return Promise.reject(new Error("The YouTube API can only load in the browser."));
+    return Promise.reject(new Error("YouTube API 只能在浏览器中加载。"));
   }
 
   if (window.YT?.Player) {
@@ -277,7 +277,7 @@ function loadYouTubeIframeApi(): Promise<YouTubeIframeNamespace> {
         return;
       }
 
-      reject(new Error("The YouTube player API loaded without a Player object."));
+      reject(new Error("YouTube 播放器 API 已加载，但没有 Player 对象。"));
     };
 
     const existingScript = document.querySelector<HTMLScriptElement>(
@@ -293,7 +293,7 @@ function loadYouTubeIframeApi(): Promise<YouTubeIframeNamespace> {
     script.async = true;
     script.dataset.safeYoutubeIframeApi = "true";
     script.onerror = () => {
-      reject(new Error("The YouTube player API failed to load."));
+      reject(new Error("YouTube 播放器 API 加载失败。"));
     };
 
     document.head.appendChild(script);
@@ -565,7 +565,7 @@ export function WatchPlayer({
       .catch(() => {
         if (!cancelled) {
           setPlayerLoadError(
-            "The YouTube player could not load right now. Try refreshing the page.",
+            "YouTube 播放器暂时无法加载，请刷新页面重试。",
           );
           setSuggestionsVisible(true);
         }
@@ -650,14 +650,14 @@ export function WatchPlayer({
             <div className="player-host" ref={playerHostRef} title={title} />
           ) : (
             <div className="switch-guard" role="status" aria-live="polite">
-              <span className="switch-guard__badge">Parent setting active</span>
+              <span className="switch-guard__badge">家长设置已开启</span>
               <h2>{control.title}</h2>
               <p>{control.message}</p>
               {guardState.status === "locked" ? (
                 <p className="switch-guard__timer">
                   {guardState.secondsLeft > 0
-                    ? `${guardState.secondsLeft}s remaining`
-                    : "Ready when you are"}
+                    ? `还剩 ${guardState.secondsLeft} 秒`
+                    : "随时可以继续"}
                 </p>
               ) : null}
               {guardState.status === "locked" && guardState.canContinue ? (
@@ -674,16 +674,16 @@ export function WatchPlayer({
 
           {overlayMode ? (
             <div className="player-overlay">
-              <span className="switch-guard__badge">Safe YouTube</span>
+              <span className="switch-guard__badge">安全 YouTube</span>
               <h2>
                 {overlayMode === "ended"
-                  ? "Pick another topic"
-                  : "That video is not allowed here"}
+                  ? "换个主题"
+                  : "这里不允许播放这个视频"}
               </h2>
               <p>
                 {overlayMode === "ended"
-                  ? "This video finished. Choose a safe next step instead of using YouTube's own end screen."
-                  : "Safe YouTube stopped the player because it switched to a different video."}
+                  ? "视频播完了，请选择一个安全的下一步，不要用 YouTube 自带的结束画面。"
+                  : "播放器切换到了别的视频，安全 YouTube 已将其停止。"}
               </p>
 
               {overlayMode === "ended" && nextSuggestion ? (
@@ -694,12 +694,12 @@ export function WatchPlayer({
                     </div>
                   ) : (
                     <div className="countdown-pie countdown-pie--idle">
-                      <span>GO</span>
+                      <span>播放</span>
                     </div>
                   )}
 
                   <div className="player-overlay__next">
-                    <strong>Next up</strong>
+                    <strong>接下来播放</strong>
                     <span>{nextSuggestion.title}</span>
                     <div className="player-overlay__buttons">
                       {hasActiveCountdown ? (
@@ -711,7 +711,7 @@ export function WatchPlayer({
                           }}
                           type="button"
                         >
-                          Stop countdown
+                          停止倒计时
                         </button>
                       ) : null}
                       <button
@@ -719,7 +719,7 @@ export function WatchPlayer({
                         onClick={playNextSuggestionNow}
                         type="button"
                       >
-                        Play now
+                        立即播放
                       </button>
                       <HomeButton />
                     </div>
@@ -735,8 +735,8 @@ export function WatchPlayer({
 
           {playerLoadError ? (
             <div className="player-overlay">
-              <span className="switch-guard__badge">Player issue</span>
-              <h2>Try again in a moment</h2>
+              <span className="switch-guard__badge">播放器出问题了</span>
+              <h2>请稍后再试</h2>
               <p>{playerLoadError}</p>
               <div className="player-overlay__buttons">
                 <HomeButton />
@@ -751,8 +751,8 @@ export function WatchPlayer({
           {suggestions.length > 0 ? (
             <div className="section">
               <div className="section__heading">
-                <h2>Good Next Videos</h2>
-                <p>These are parent-approved choices.</p>
+                <h2>接下来看什么</h2>
+                <p>这些都是家长批准的视频。</p>
               </div>
 
               <div className="video-grid">
@@ -766,8 +766,8 @@ export function WatchPlayer({
           {categories.length > 0 ? (
             <div className="section">
               <div className="section__heading">
-                <h2>Pick Another Topic</h2>
-                <p>Tap a topic to go back to safer search.</p>
+                <h2>换个主题</h2>
+                <p>点一个主题，回到更安全的搜索。</p>
               </div>
 
               <CategoryGrid categories={categories} />

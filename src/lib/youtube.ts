@@ -353,7 +353,7 @@ function extractInitialData(html: string): unknown {
     }
   }
 
-  throw new Error("Could not find search results in the YouTube response.");
+  throw new Error("在 YouTube 的响应中找不到搜索结果。");
 }
 
 function collectVideoRenderers(
@@ -458,7 +458,7 @@ async function searchYouTubeInternal(
   });
 
   if (!response.ok) {
-    throw new Error("YouTube did not return a usable response.");
+    throw new Error("YouTube 没有返回可用的响应。");
   }
 
   const html = await response.text();
@@ -533,7 +533,7 @@ export async function getFeaturedVideos(
       return {
         videoId,
         url,
-        title: oEmbed?.title ?? "Approved YouTube video",
+        title: oEmbed?.title ?? "已批准的 YouTube 视频",
         channelTitle: oEmbed?.author_name,
         thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
       } satisfies FeaturedVideo;
@@ -557,9 +557,9 @@ export async function getVideoPreview(
 
   return {
     videoId,
-    title: oEmbed?.title ?? "YouTube video",
+    title: oEmbed?.title ?? "YouTube 视频",
     description: "",
-    channelTitle: oEmbed?.author_name ?? "Unknown channel",
+    channelTitle: oEmbed?.author_name ?? "未知频道",
     channelHandle: extractChannelHandle(oEmbed?.author_url ?? ""),
     channelUrl: oEmbed?.author_url,
     thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,

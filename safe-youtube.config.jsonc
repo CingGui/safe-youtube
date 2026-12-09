@@ -1,58 +1,58 @@
 {
-  // The name shown in the browser, on the home screen, and in the app.
-  "siteTitle": "Kids YouTube",
+  // 显示在浏览器、主屏幕和应用里的名称。
+  "siteTitle": "儿童 YouTube",
 
-  // A short sentence that explains what this app is for.
-  "siteDescription": "A private family YouTube player with parent-approved channels only.",
+  // 一句简短的介绍，说明这个应用是做什么的。
+  "siteDescription": "仅限家长批准频道的家庭专属 YouTube 播放器。",
 
-  // Optional: a small note shown at the very top of the app.
+  // 可选：在应用最顶部显示的一行小字。
   "topNote": "",
 
-  // This text appears near the main search box.
-  "welcomeMessage": "Choose a channel approved by your parent.",
+  // 这段文字显示在主搜索框附近。
+  "welcomeMessage": "请选择家长批准的频道。",
 
-  // EASY SWITCHES
-  // Use `1` for yes and `0` for no.
-  // These are the main controls most parents will want to change first.
+  // 简易开关
+  // 用 `1` 表示是，用 `0` 表示否。
+  // 这些是大多数家长最先想改的主要控制项。
   "simpleSettings": {
-    // `1` = show the typing search box.
-    // `0` = hide typing search. Topic buttons and trusted channels still work.
+    // `1` = 显示输入搜索框。
+    // `0` = 隐藏输入搜索，主题按钮和信任频道仍然可用。
     "allowSearching": 0,
 
-    // `1` = only allow videos from `allowedChannels` below.
-    // Add approved channels to `allowedChannels` first.
+    // `1` = 只允许播放下面 `allowedChannels` 里的频道视频。
+    // 请先把批准的频道加到 `allowedChannels` 里。
     "allowOnlyApprovedChannels": 1,
 
-    // `1` = only allow the exact video links in `allowedVideos` below.
-    // Add approved video links first, or the app may feel empty.
+    // `1` = 只允许播放下面 `allowedVideos` 里的指定视频链接。
+    // 请先添加批准的视频链接，否则应用里可能空空如也。
     "allowOnlyApprovedVideos": 0,
 
-    // `1` = turn on the pause that slows down fast video hopping.
+    // `1` = 开启暂停功能，减缓频繁切换视频的行为。
     "slowDownFastSwitching": 1
   },
 
-  // These big buttons appear on the home screen.
-  // When a child taps one, the app runs a YouTube search using the words in `searchFor`.
-  // `label` = what the child sees on the button.
-  // `searchFor` = what Safe YouTube searches for after the tap.
-  // Keep the labels short so young readers can understand them easily.
-  // Emojis are fine here and can make the topics easier to spot.
+  // 这些大按钮显示在首页上。
+  // 孩子点一下，应用就会用 `searchFor` 里的词去搜索 YouTube。
+  // `label` = 孩子在按钮上看到的文字。
+  // `searchFor` = 点按后安全 YouTube 要搜索的内容。
+  // 标签尽量简短，方便小孩子理解。
+  // 这里可以用表情符号，能让主题更容易被发现。
   "categories": [],
 
-  // ADVANCED FILTER MODE
-  // Most parents can leave this alone and use the easy switches above.
-  // If one of the `allowOnlyApproved...` switches above is `1`,
-  // the app will use allowlist behavior automatically.
-  // "blocklist" = hide anything that matches your blocked words, channels, or videos.
-  // "allowlist" = only show approved topics, approved channels, or approved videos.
+  // 高级过滤模式
+  // 大多数家长不用管这里，用上面的简易开关就够了。
+  // 如果上面的某个 `allowOnlyApproved...` 开关是 `1`，
+  // 应用会自动使用白名单模式。
+  // "blocklist" = 隐藏所有匹配屏蔽词、屏蔽频道或屏蔽视频的内容。
+  // "allowlist" = 只显示批准的主题、批准的频道或批准的视频。
   "mode": "allowlist",
 
-  // Optional: paste full YouTube video links here.
-  // These videos will be featured on the home page.
+  // 可选：在这里粘贴完整的 YouTube 视频链接。
+  // 这些视频会展示在首页上。
   "featuredVideos": [],
 
-  // Optional: paste channel handles, channel names, or full channel URLs here.
-  // Example values:
+  // 可选：在这里粘贴频道 handle、频道名称或完整的频道链接。
+  // 示例：
   // "@SciShowKids"
   // "National Geographic Kids"
   // "https://www.youtube.com/@ArtforKidsHub"
@@ -135,28 +135,28 @@
     "@8kEarth"
   ],
 
-  // Optional: these approved videos can appear below the player and be used
-  // as "next up" suggestions after a video ends.
-  // If this list is empty, the app falls back to featuredVideos and allowedVideos.
+  // 可选：这些批准的视频可以显示在播放器下方，用作
+  // 视频播完后的“接下来播放”推荐。
+  // 如果这个列表是空的，应用会改用 featuredVideos 和 allowedVideos。
   "watchSuggestions": [],
 
-  // BLOCKLIST MODE
-  // Hide results if the title, description, or channel contains any of these words.
+  // 黑名单模式
+  // 如果标题、简介或频道包含这些词，就隐藏相关结果。
   "blockedWords": ["horror", "gore", "violence", "prank", "cocomelon"],
 
-  // Hide results from these channels.
+  // 隐藏这些频道的搜索结果。
   "blockedChannels": [],
 
-  // Hide specific videos by pasting full YouTube links or 11-character video IDs.
+  // 粘贴完整 YouTube 链接或 11 位视频 ID，即可隐藏指定视频。
   "blockedVideos": [],
 
-  // ALLOWLIST MODE
-  // Optional: only allow searches that contain one of these terms.
-  // Leave this empty if you only want to approve by channel or video.
+  // 白名单模式
+  // 可选：只允许包含这些词的搜索。
+  // 如果只想按频道或视频来批准，请留空。
   "allowedSearchTerms": [],
 
-  // These channels are used when `simpleSettings.allowOnlyApprovedChannels` is `1`,
-  // or when you choose advanced `allowlist` mode.
+  // 当 `simpleSettings.allowOnlyApprovedChannels` 是 `1` 时，会使用这些频道，
+  // 或者当你选择高级 `allowlist` 模式时也会使用。
   "allowedChannels": [
     "@FoodieApple",
     "@yasanglema",
@@ -236,54 +236,54 @@
     "@8kEarth"
   ],
 
-  // These exact video links are used when `simpleSettings.allowOnlyApprovedVideos` is `1`,
-  // or when you choose advanced `allowlist` mode.
+  // 当 `simpleSettings.allowOnlyApprovedVideos` 是 `1` 时，会使用这些指定视频链接，
+  // 或者当你选择高级 `allowlist` 模式时也会使用。
   "allowedVideos": [],
 
-  // WATCH EXPERIENCE
+  // 观看体验
   "watchExperience": {
-    // If a child taps a different video through YouTube's own "More videos" UI,
-    // stop the player and show the Safe YouTube overlay again.
+    // 如果孩子通过 YouTube 自带的“更多视频”点开了别的视频，
+    // 停止播放器，并重新显示安全 YouTube 的遮罩层。
     "blockUnexpectedVideoChanges": true,
 
-    // Show the approved suggestions below the main player after this many seconds.
+    // 播放这么多秒后，在主播放器下方显示批准的推荐视频。
     "revealSuggestionsAfterSeconds": 5,
 
-    // After a video ends, start the first approved suggestion automatically.
+    // 视频播完后，自动开始播放第一个批准的推荐视频。
     "autoPlayNextSuggestion": true,
 
-    // How long the end-of-video countdown should last.
+    // 视频播完后的倒计时持续多久。
     "autoPlayNextSuggestionSeconds": 10
   },
 
-  // RAPID VIDEO SWITCHING CONTROL
-  // The easy switch above is the simplest way to turn this on or off.
-  // These settings control how the pause behaves.
+  // 快速切换视频控制
+  // 上面的简易开关是开启或关闭这个功能最简单的办法。
+  // 这些设置控制暂停的具体行为。
   "videoSwitchingControl": {
-    // Advanced on/off switch. Most parents can use `simpleSettings.slowDownFastSwitching` instead.
+    // 高级开关。大多数家长用 `simpleSettings.slowDownFastSwitching` 就够了。
     "enabled": false,
 
-    // "cooldown" = wait, then the video opens automatically.
-    // "confirm" = wait, then the child must tap Continue.
+    // "cooldown" = 等一等，然后自动打开视频。
+    // "confirm" = 等一等，然后孩子需要点“继续”才能播放。
     "mode": "cooldown",
 
-    // If a child opens more than this many different videos inside the time window,
-    // the pause starts on the next one.
+    // 如果孩子在统计时间段内打开了超过这么多个不同的视频，
+    // 下一个视频就会开始暂停。
     "maxSwitchesInWindow": 4,
 
-    // How far back the app looks when counting switches.
+    // 统计切换次数时往前看多长时间。
     "windowSeconds": 180,
 
-    // How long the pause should last.
+    // 暂停持续多久。
     "cooldownSeconds": 15,
 
-    // Text shown during the pause screen.
-    "title": "Pause before the next video",
-    "message": "Fast switching can make YouTube harder to stop. Take a short pause before opening another video.",
-    "buttonText": "Continue to the video"
+    // 暂停界面上显示的文字。
+    "title": "播放下一个视频前先暂停一下",
+    "message": "频繁切换会让 YouTube 更难停下来，打开下一个视频前先短暂休息一下。",
+    "buttonText": "继续播放视频"
   },
 
-  // Simple colors for the app shell.
+  // 应用外壳的简单配色。
   "theme": {
     "accentColor": "#ff0033",
     "accentTint": "#2b1217"
