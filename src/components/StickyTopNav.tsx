@@ -74,6 +74,48 @@ export function StickyTopNav({
         </svg>
         <span>首页</span>
       </Link>
+
+      <Link
+        aria-label="其他视频"
+        className="sticky-nav__button sticky-nav__button--back"
+        href="/other"
+      >
+        <svg aria-hidden="true" className="sticky-nav__icon" viewBox="0 0 24 24">
+          <path
+            d="M4 4h7v7H4z"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M13 4h7v7h-7z"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M4 13h7v7H4z"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.2"
+          />
+          <path
+            d="M13 13h7v7h-7z"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2.2"
+          />
+        </svg>
+        <span>其他</span>
+      </Link>
     </nav>
   );
 }

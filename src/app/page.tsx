@@ -1,6 +1,7 @@
 import { CategoryGrid } from "@/components/CategoryGrid";
 import Link from "next/link";
 import { SearchForm } from "@/components/SearchForm";
+import { StickyTopNav } from "@/components/StickyTopNav";
 import { VideoCard } from "@/components/VideoCard";
 import { getSiteConfig } from "@/lib/config";
 import { getChannelReferences, getFeaturedVideos } from "@/lib/youtube";
@@ -18,6 +19,8 @@ export default async function HomePage() {
 
   return (
     <main className="shell">
+      <StickyTopNav showBack={false} />
+
       <section className="hero">
         <div className="hero__copy">
           <h1>{config.siteTitle}</h1>
