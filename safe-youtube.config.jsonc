@@ -1,15 +1,15 @@
 {
   // The name shown in the browser, on the home screen, and in the app.
-  "siteTitle": "Youtube - Safe",
+  "siteTitle": "Kids YouTube",
 
   // A short sentence that explains what this app is for.
-  "siteDescription": "A parent-friendly YouTube wrapper with common-sense controls for kids.",
+  "siteDescription": "A private family YouTube player with parent-approved channels only.",
 
   // Optional: a small note shown at the very top of the app.
-  "topNote": "For Nina and Max",
+  "topNote": "",
 
   // This text appears near the main search box.
-  "welcomeMessage": "Set safer search rules, approve good channels, and make video hopping less rewarding.",
+  "welcomeMessage": "Choose a channel approved by your parent.",
 
   // EASY SWITCHES
   // Use `1` for yes and `0` for no.
@@ -21,7 +21,7 @@
 
     // `1` = only allow videos from `allowedChannels` below.
     // Add approved channels to `allowedChannels` first.
-    "allowOnlyApprovedChannels": 0,
+    "allowOnlyApprovedChannels": 1,
 
     // `1` = only allow the exact video links in `allowedVideos` below.
     // Add approved video links first, or the app may feel empty.
@@ -37,28 +37,7 @@
   // `searchFor` = what Safe YouTube searches for after the tap.
   // Keep the labels short so young readers can understand them easily.
   // Emojis are fine here and can make the topics easier to spot.
-  "categories": [
-    {
-      "label": "🔮 Marble run",
-      "searchFor": "dapper marble race"
-    },
-    {
-      "label": "🟡 Blender Pac-Man",
-      "searchFor": "blender pacman animation"
-    },
-    {
-      "label": "🚀 Space",
-      "searchFor": "space documentary for kids"
-    },
-    {
-      "label": "🎨 Painting",
-      "searchFor": "Relaxing creative painting for kids"
-    },
-    {
-      "label": "🧱 Lego",
-      "searchFor": "lego building ideas"
-    }
-  ],
+  "categories": [],
 
   // ADVANCED FILTER MODE
   // Most parents can leave this alone and use the easy switches above.
@@ -66,14 +45,11 @@
   // the app will use allowlist behavior automatically.
   // "blocklist" = hide anything that matches your blocked words, channels, or videos.
   // "allowlist" = only show approved topics, approved channels, or approved videos.
-  "mode": "blocklist",
+  "mode": "allowlist",
 
   // Optional: paste full YouTube video links here.
   // These videos will be featured on the home page.
-  "featuredVideos": [
-    "https://www.youtube.com/watch?v=01mRtqov4Nk&t=146s",
-    "https://www.youtube.com/watch?v=_biIzYIUSWg&t=471s"
-  ],
+  "featuredVideos": [],
 
   // Optional: paste channel handles, channel names, or full channel URLs here.
   // Example values:
@@ -81,13 +57,82 @@
   // "National Geographic Kids"
   // "https://www.youtube.com/@ArtforKidsHub"
   "featuredChannels": [
-    "@SLICKSLIMESAMDIYComedyScience",
-    "@Blippi",
-    "@Numberblocks",
-    "@NumberjacksTV",
-    "@PeppaPigOfficial",
-    "@desene-animate-romana-tralala",
-    "@wonderlandOfficial"
+    "@FoodieApple",
+    "@yasanglema",
+    "@aranshu0",
+    "@MiAnZhuiZong",
+    "@STBoss",
+    "@laogao",
+    "@WeisWay",
+    "@策略拆解",
+    "@hippo20251",
+    "@李承鹏dyg",
+    "@YouDianYiSi",
+    "@gongfujiucai",
+    "@日常有料",
+    "@tvbstalk",
+    "@BEELUkids",
+    "@rolandwu0714",
+    "@globalnewstw",
+    "@UniverseStory2",
+    "@dailyreading",
+    "@Dacong6",
+    "@Torontobigface",
+    "@塵封檔案",
+    "@sichuguancha",
+    "@BizofFame",
+    "@YD-Files",
+    "@reisuistudio",
+    "@nongshi",
+    "@代謝研究所",
+    "@wujianxiaoshi",
+    "@sanchuanmantan",
+    "@sanqi-uk",
+    "@MrMarmot8",
+    "@newway-abc",
+    "@harapeko_jpn",
+    "@tamo__tyan",
+    "@YsiOficial",
+    "@Yarnhub",
+    "@whatsnowtoday",
+    "@waynedc",
+    "@vexilla01",
+    "@veritasium",
+    "@UWcas",
+    "@topchan1298",
+    "@usgs",
+    "@TheEfficientEngineer",
+    "@TED",
+    "@sugoumajapanfood",
+    "@solowooo",
+    "@Risefightgear",
+    "@primalspace",
+    "@OverthinkingCamp",
+    "@mitsistudio",
+    "@m2story",
+    "@linksphotograph",
+    "@leonard2834",
+    "@kurzgesagt",
+    "@KKrczt",
+    "@JaredOwen",
+    "@TheDiscoveryTaiwan",
+    "@KurzgesagtDE",
+    "@Deconstructed_Animations",
+    "@cheapaoe",
+    "@Cybercashcoach",
+    "@CasuallyFinance",
+    "@carinfo3d-En",
+    "@BluePawPrint",
+    "@BestDoc",
+    "@animagraffs",
+    "@telly-3d",
+    "@AirspeedChannel",
+    "@Learnfromval2",
+    "@94politics",
+    "@8KWorld",
+    "@8K-VIDEO-ULTRA-HD-HDR",
+    "@ScenicRelaxation8K",
+    "@8kEarth"
   ],
 
   // Optional: these approved videos can appear below the player and be used
@@ -113,8 +158,82 @@
   // These channels are used when `simpleSettings.allowOnlyApprovedChannels` is `1`,
   // or when you choose advanced `allowlist` mode.
   "allowedChannels": [
-    "@PeppaPigOfficial",
-    "@desene-animate-romana-tralala"
+    "@FoodieApple",
+    "@yasanglema",
+    "@aranshu0",
+    "@MiAnZhuiZong",
+    "@STBoss",
+    "@laogao",
+    "@WeisWay",
+    "@策略拆解",
+    "@hippo20251",
+    "@李承鹏dyg",
+    "@YouDianYiSi",
+    "@gongfujiucai",
+    "@日常有料",
+    "@tvbstalk",
+    "@BEELUkids",
+    "@rolandwu0714",
+    "@globalnewstw",
+    "@UniverseStory2",
+    "@dailyreading",
+    "@Dacong6",
+    "@Torontobigface",
+    "@塵封檔案",
+    "@sichuguancha",
+    "@BizofFame",
+    "@YD-Files",
+    "@reisuistudio",
+    "@nongshi",
+    "@代謝研究所",
+    "@wujianxiaoshi",
+    "@sanchuanmantan",
+    "@sanqi-uk",
+    "@MrMarmot8",
+    "@newway-abc",
+    "@harapeko_jpn",
+    "@tamo__tyan",
+    "@YsiOficial",
+    "@Yarnhub",
+    "@whatsnowtoday",
+    "@waynedc",
+    "@vexilla01",
+    "@veritasium",
+    "@UWcas",
+    "@topchan1298",
+    "@usgs",
+    "@TheEfficientEngineer",
+    "@TED",
+    "@sugoumajapanfood",
+    "@solowooo",
+    "@Risefightgear",
+    "@primalspace",
+    "@OverthinkingCamp",
+    "@mitsistudio",
+    "@m2story",
+    "@linksphotograph",
+    "@leonard2834",
+    "@kurzgesagt",
+    "@KKrczt",
+    "@JaredOwen",
+    "@TheDiscoveryTaiwan",
+    "@KurzgesagtDE",
+    "@Deconstructed_Animations",
+    "@cheapaoe",
+    "@Cybercashcoach",
+    "@CasuallyFinance",
+    "@carinfo3d-En",
+    "@BluePawPrint",
+    "@BestDoc",
+    "@animagraffs",
+    "@telly-3d",
+    "@AirspeedChannel",
+    "@Learnfromval2",
+    "@94politics",
+    "@8KWorld",
+    "@8K-VIDEO-ULTRA-HD-HDR",
+    "@ScenicRelaxation8K",
+    "@8kEarth"
   ],
 
   // These exact video links are used when `simpleSettings.allowOnlyApprovedVideos` is `1`,
