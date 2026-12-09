@@ -4,6 +4,7 @@ import {
   extractVideoId,
   labelFromChannelReference,
 } from "@/lib/filters";
+import channelAvatars from "@/lib/channel-avatars.json";
 import type {
   ChannelReference,
   FeaturedVideo,
@@ -567,10 +568,15 @@ export async function getVideoPreview(
 }
 
 export function getChannelReferences(items: string[]): ChannelReference[] {
+  // 头像是一次性抓取后烘焙进 channel-avatars.json 的，首页渲染时
+  // 只读本地文件，不向 YouTube 发任何请求（运行时拉取会耗尽 Workers CPU）。
+  const avatarMap =
+    (channelAvatars as { avatars?: Record<string, string> }).avatars ?? {};
   return items.map((item) => ({
     raw: item,
     label: labelFromChannelReference(item),
     searchQuery: buildChannelSearchQuery(item),
+    thumbnailUrl: avatarMap[item] || undefined,
   }));
 }
 

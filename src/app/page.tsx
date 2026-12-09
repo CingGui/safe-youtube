@@ -59,7 +59,11 @@ export default async function HomePage() {
                     </div>
                   ) : (
                     <div className="channel-card__avatar channel-card__avatar--fallback">
-                      {channel.label.trim().charAt(0).toUpperCase() || "C"}
+                      {channel.label
+                        .trim()
+                        .replace(/^@/, "")
+                        .charAt(0)
+                        .toUpperCase() || "C"}
                     </div>
                   )}
 
